@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "Chess.com & Lichess.org Analyzer - SabioChess",
-  "version": "1.4.0",
+  "name": "Chess Analyzer for Chess.com & Lichess by SabioChess",
+  "version": "1.4.1",
   "description": "Free chess analyzer & game review for Chess.com and Lichess.org. SabioChess: unlimited Stockfish, eval bar, blunders. Open-source.",
   "permissions": ["storage"],
   "host_permissions": [
