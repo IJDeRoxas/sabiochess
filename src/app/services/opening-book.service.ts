@@ -49,6 +49,11 @@ export class OpeningBookService {
     this.scheduleLoadOpeningsDatabase();
   }
 
+  /**
+   * The openings database is ~100 KB of JSON. Defer it until after the page
+   * has fully loaded so it never competes with render-critical resources.
+   * The built-in fallback keeps opening lookups working while it loads.
+   */
   private scheduleLoadOpeningsDatabase(): void {
     if (typeof window === 'undefined') return;
 
@@ -56,15 +61,23 @@ export class OpeningBookService {
       void this.loadOpeningsDatabase();
     };
 
-    if (typeof requestAnimationFrame === 'function') {
-      requestAnimationFrame(() => setTimeout(load, 0));
+    const scheduleIdle = () => {
+      if (typeof requestIdleCallback === 'function') {
+        requestIdleCallback(load, { timeout: 6000 });
+      } else {
+        setTimeout(load, 2000);
+      }
+    };
+
+    if (document.readyState === 'complete') {
+      setTimeout(scheduleIdle, 1500);
     } else {
-      setTimeout(load, 0);
+      window.addEventListener('load', scheduleIdle, { once: true });
     }
   }
 
   private async loadOpeningsDatabase(): Promise<void> {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined' || this.isLoaded) return;
 
     try {
       const response = await fetch('data/openings.json');

@@ -27,10 +27,17 @@ export class LiveEngineService implements OnDestroy {
   readonly isLiveCalculating = signal<boolean>(false);
 
   constructor() {
-    this.scheduleLiveWorkerInit();
+    this.scheduleWorkerWarmUp();
   }
 
-  private scheduleLiveWorkerInit(): void {
+  /**
+   * Stockfish WASM is ~5.4 MB. Downloading it during initial page load starves
+   * render-critical resources (CSS, JS, fonts) and delays LCP on slow mobile
+   * connections. Warm the engine up only after the page has fully loaded and
+   * the main thread is idle; live analysis can also start it on demand via
+   * ensureLiveWorker().
+   */
+  private scheduleWorkerWarmUp(): void {
     if (typeof window === 'undefined' || typeof Worker === 'undefined') {
       this.liveWorkerAvailable = false;
       return;
@@ -38,20 +45,34 @@ export class LiveEngineService implements OnDestroy {
 
     const start = () => {
       this.liveWorkerTimer = null;
-      if (!this.isDestroyed) {
+      if (!this.isDestroyed && !this.liveWorker) {
         this.initLiveWorker();
       }
     };
 
-    if (typeof requestAnimationFrame === 'function') {
-      requestAnimationFrame(() => {
-        if (!this.isDestroyed) {
-          this.liveWorkerTimer = setTimeout(start, 0);
-        }
-      });
+    const scheduleIdle = () => {
+      if (typeof requestIdleCallback === 'function') {
+        requestIdleCallback(start, { timeout: 6000 });
+      } else {
+        this.liveWorkerTimer = setTimeout(start, 2000);
+      }
+    };
+
+    if (document.readyState === 'complete') {
+      this.liveWorkerTimer = setTimeout(scheduleIdle, 1500);
     } else {
-      this.liveWorkerTimer = setTimeout(start, 0);
+      window.addEventListener('load', scheduleIdle, { once: true });
     }
+  }
+
+  /** Starts the worker immediately when live analysis is actually requested. */
+  private ensureLiveWorker(): void {
+    if (typeof Worker === 'undefined') {
+      this.liveWorkerAvailable = false;
+      return;
+    }
+    if (this.liveWorker || this.isDestroyed) return;
+    this.initLiveWorker();
   }
 
   private initLiveWorker(): void {
@@ -178,6 +199,9 @@ export class LiveEngineService implements OnDestroy {
     this.currentLiveFen = fen;
     this.activePvMap.clear();
     this.liveDepth.set(1);
+
+    // On-demand start: don't wait for the idle warm-up if analysis is requested.
+    this.ensureLiveWorker();
 
     // Instant candidate lines with 4-5 ply rollout for 0ms lag
     const instantLines = generateHeuristicLiveLines(fen);
