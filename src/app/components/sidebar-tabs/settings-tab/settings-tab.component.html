@@ -111,7 +111,7 @@
             type="button"
             (click)="setDepth(preset.depth)"
             class="badge-brutal text-center justify-center flex flex-col !py-1 !px-0.5 cursor-pointer transition-all text-xs font-bold"
-            [ngClass]="settings.analysisDepth() === preset.depth ? 'bg-[#FF4F00] text-white !border-[#222222] dark:!border-black shadow-[2px_2px_0_0_#222222] dark:shadow-[2px_2px_0_0_#000000]' : 'bg-white dark:bg-[#1E1E1E] text-[#222222] dark:text-[#F3F4F6] hover:bg-[#ECECD8] dark:hover:bg-[#333333]'"
+            [ngClass]="settings.analysisDepth() === preset.depth ? 'bg-[#FF4F00] text-[#222222] !border-[#222222] dark:!border-black shadow-[2px_2px_0_0_#222222] dark:shadow-[2px_2px_0_0_#000000]' : 'bg-white dark:bg-[#1E1E1E] text-[#222222] dark:text-[#F3F4F6] hover:bg-[#ECECD8] dark:hover:bg-[#333333]'"
           >
             <span>{{ preset.label }}</span>
             <span class="text-[9px] font-label font-normal opacity-80 leading-none">{{ preset.name }}</span>
@@ -630,7 +630,7 @@
     <!-- CTAs -->
     <div class="flex flex-col sm:flex-row gap-2">
       <button type="button" (click)="openSupportModal()"
-        class="btn-brutal flex-1 bg-[#FF4F00] text-white border-2 border-[#222222] dark:border-black hover:bg-[#e84500] !py-2.5 !px-4 text-xs sm:text-sm font-accent font-black uppercase flex items-center justify-center gap-2 cursor-pointer shadow-[3px_3px_0_0_#222222] dark:shadow-[3px_3px_0_0_#000000]">
+        class="btn-brutal flex-1 bg-[#FF4F00] text-[#222222] border-2 border-[#222222] dark:border-black hover:bg-[#e84500] !py-2.5 !px-4 text-xs sm:text-sm font-accent font-black uppercase flex items-center justify-center gap-2 cursor-pointer shadow-[3px_3px_0_0_#222222] dark:shadow-[3px_3px_0_0_#000000]">
         <app-icon name="heart" size="w-4 h-4"></app-icon>
         <span>SUPPORT SABIOCHESS</span>
       </button>

@@ -31,6 +31,10 @@
           },
           "configurations": {
             "production": {
+              "sourceMap": {
+                "scripts": true,
+                "styles": true
+              },
               "budgets": [
                 {
                   "type": "initial",

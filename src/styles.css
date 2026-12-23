@@ -2,6 +2,50 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Self-hosted fonts (latin subsets) — no third-party connections, cacheable. */
+@font-face {
+  font-family: 'Archivo Black';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/archivo-black-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/inter-var.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/outfit-var.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/space-mono-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/space-mono-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Space Mono';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/space-mono-italic-400.woff2') format('woff2');
+}
+
 @theme {
   --color-brutal-orange: #FF4F00;
   --color-brutal-canvas: #D9D9D9;
@@ -129,11 +173,14 @@ body {
 
 .btn-brutal-orange {
   background-color: #FF4F00;
-  color: #FFFFFF;
+  /* White text on #FF4F00 is only 3.3:1 and fails WCAG AA for the small
+     sizes this class is used at. Near-black passes (6.4:1 normal text). */
+  color: #000000;
 }
 
 .btn-brutal-orange:hover {
-  background-color: #e04500;
+  /* Lighter (not darker) so #000000 text keeps >= 7:1 contrast. */
+  background-color: #FF6A2B;
 }
 
 .btn-brutal-blue {
@@ -332,11 +379,11 @@ html.dark {
 
 .dark .btn-brutal-orange {
   background-color: #FF4F00;
-  color: #FFFFFF;
+  color: #000000;
 }
 
 .dark .btn-brutal-orange:hover {
-  background-color: #e04500;
+  background-color: #FF6A2B;
 }
 
 .dark .btn-brutal-green {

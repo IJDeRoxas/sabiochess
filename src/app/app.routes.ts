@@ -1,10 +1,12 @@
 import { Routes } from '@angular/router';
 import { AnalyzerComponent } from './components/analyzer/analyzer.component';
+import { provideAnalyzerWebMcpTools } from './webmcp/analyzer-webmcp.tools';
 
 export const routes: Routes = [
   {
     path: '',
     component: AnalyzerComponent,
+    providers: [provideAnalyzerWebMcpTools()],
     title: 'SabioChess - Master Chess Analysis & Opening Explorer',
   },
   {

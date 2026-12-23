@@ -1,0 +1,40 @@
+{
+  "specVersion": "1.0",
+  "host": "sabiochess.com",
+  "entries": [
+    {
+      "identifier": "urn:air:sabiochess.com:webmcp/analyzer",
+      "displayName": "SabioChess Game Analyzer",
+      "type": "application/agent-skills+json",
+      "version": "1.6.0",
+      "description": "Browser-native chess analysis agent interface. SabioChess registers WebMCP tools that let an AI agent load a game or position into the analyzer, play moves, read the current game state, and run a full Stockfish-backed review with per-move classifications and accuracy scores. All analysis runs locally in the browser via Stockfish 18 WASM; importing games uses the public Chess.com and Lichess APIs.",
+      "capabilities": [
+        "load_pgn",
+        "load_fen",
+        "play_move",
+        "get_game_state",
+        "analyze_game"
+      ],
+      "representativeQueries": [
+        "analyze this chess game PGN and find my blunders",
+        "what is the engine evaluation of this FEN position",
+        "review my latest chess.com game and calculate accuracy",
+        "play the best move in this position",
+        "what opening is this move sequence"
+      ],
+      "tags": ["chess", "game review", "stockfish", "pgn", "fen", "analysis"],
+      "updatedAt": "2026-12-23T00:00:00Z",
+      "data": {
+        "name": "SabioChess Game Analyzer",
+        "description": "WebMCP tools exposed by the SabioChess analyzer at https://sabiochess.com/. Load games or positions, step through moves, and request a full engine-backed review with move classifications (best/good/inaccuracy/mistake/blunder) and CAPS-style accuracy for both sides.",
+        "tools": [
+          { "name": "load_pgn", "description": "Load a PGN game into the SabioChess analyzer." },
+          { "name": "load_fen", "description": "Load a FEN position into the SabioChess analyzer." },
+          { "name": "play_move", "description": "Play a move in the loaded game." },
+          { "name": "get_game_state", "description": "Read the current game state (moves, FEN, results) from the analyzer." },
+          { "name": "analyze_game", "description": "Run a full Stockfish-backed game review with per-move classifications and accuracy scores." }
+        ]
+      }
+    }
+  ]
+}

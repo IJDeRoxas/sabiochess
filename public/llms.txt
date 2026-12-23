@@ -1,0 +1,16 @@
+# SabioChess
+
+> SabioChess is a free, local-first chess analysis web app. It reviews games with a Stockfish 18 WASM engine running entirely in the browser, computes CAPS-style accuracy and move classifications (blunder, mistake, inaccuracy, best move), renders an eval graph with momentum, and looks up ECO opening names from a bundled opening book. Games can be imported via PGN/FEN paste or by fetching a player's recent games from the Chess.com and Lichess public APIs. No account, no tracking, no server-side analysis.
+
+Core capabilities and how to use them:
+
+- [Home / Analyzer](https://sabiochess.com/): paste a PGN or FEN to get an instant engine-backed game review, eval bar, best-move arrows, and live analysis lines. Registers native [WebMCP](https://developer.chrome.com/docs/ai/webmcp) tools (`load_pgn`, `load_fen`, `play_move`, `get_game_state`, `analyze_game`) so AI agents can drive the analyzer directly in the browser.
+- [Changelog & Release Notes](https://sabiochess.com/changelog): full release history and feature notes.
+- [Privacy Policy](https://sabiochess.com/privacy): what data the app stores (localStorage only) and what it fetches (public Chess.com / Lichess APIs).
+- [Terms of Service](https://sabiochess.com/terms): usage terms and compliance notes.
+- [ARD manifest](https://sabiochess.com/.well-known/ard.json): Agentic Resource Discovery catalog describing this site's agent-facing capabilities.
+- [Chrome Extension](https://chromewebstore.google.com/detail/sabiochess-chesscom-liche/kpecdkmnbheapnajbpaflejaaiehmdhn): companion extension that reviews games directly on Chess.com and Lichess game pages.
+
+Machine-readable resources: `robots.txt`, `sitemap.xml`, `manifest.webmanifest`, and `/.well-known/ard.json`.
+
+Contact: contact@sabiochess.com · Source code: https://github.com/irishJohnDeRoxas/sabiochess (GPL-3.0-only).
