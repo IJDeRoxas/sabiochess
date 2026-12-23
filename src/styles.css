@@ -38,13 +38,6 @@
   font-display: swap;
   src: url('/fonts/space-mono-700.woff2') format('woff2');
 }
-@font-face {
-  font-family: 'Space Mono';
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/space-mono-italic-400.woff2') format('woff2');
-}
 
 @theme {
   --color-brutal-orange: #FF4F00;

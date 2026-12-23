@@ -48,14 +48,18 @@
     <app-review-tab class="w-full h-auto lg:h-full min-h-0 flex flex-col"></app-review-tab>
     }
     @case ('analysis') {
+    @defer {
     <div class="w-full h-auto lg:h-full min-h-0 lg:overflow-y-auto pr-0 lg:pr-1.5 pb-1.5">
       <app-analysis-tab (startReview)="setTab('review')"></app-analysis-tab>
     </div>
     }
+    }
     @case ('settings') {
+    @defer {
     <div class="w-full h-auto lg:h-full min-h-0 lg:overflow-y-auto pr-0 lg:pr-1.5 pb-1.5">
       <app-settings-tab></app-settings-tab>
     </div>
+    }
     }
     }
   </div>

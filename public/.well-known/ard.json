@@ -1,6 +1,10 @@
 {
   "specVersion": "1.0",
-  "host": "sabiochess.com",
+  "host": {
+    "displayName": "SabioChess",
+    "identifier": "sabiochess.com",
+    "documentation": "https://sabiochess.com/"
+  },
   "entries": [
     {
       "identifier": "urn:air:sabiochess.com:webmcp/analyzer",

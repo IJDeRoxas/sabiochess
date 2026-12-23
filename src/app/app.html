@@ -45,11 +45,15 @@
   <!-- Main Routed Content (Chess Analyzer, Terms, etc.) -->
   <router-outlet></router-outlet>
 
-  <!-- Support / Buy Me a Coffee Modal -->
-  <app-support-modal></app-support-modal>
+  <!-- Support / Buy Me a Coffee Modal (lazy: hidden until opened) -->
+  @defer {
+    <app-support-modal></app-support-modal>
+  }
 
-  <!-- Chrome Extension Tutorial & Install Modal -->
-  <app-extension-modal></app-extension-modal>
+  <!-- Chrome Extension Tutorial & Install Modal (lazy: hidden until opened) -->
+  @defer {
+    <app-extension-modal></app-extension-modal>
+  }
 
   <!-- Neubrutalist Footer (Pushed down below the screen fold) -->
   <app-footer class="block mt-auto"></app-footer>
